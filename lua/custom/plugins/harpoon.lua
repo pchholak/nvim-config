@@ -6,12 +6,12 @@ return {
     local harpoon = require 'harpoon'
     harpoon:setup() -- REQUIRED
 
-    vim.keymap.set('n', '<leader>a', function()
+    vim.keymap.set('n', '<leader>ha', function()
       harpoon:list():add()
     end, { desc = '[A]dd to Harpoon list' })
-    vim.keymap.set('n', '<leader>pm', function()
+    vim.keymap.set('n', '<leader>hm', function()
       harpoon.ui:toggle_quick_menu(harpoon:list())
-    end, { desc = 'Toggle Har[P]oon Quick [M]enu' })
+    end, { desc = 'Toggle Harpoon Quick [M]enu' })
 
     -- vim.keymap.set('n', '<leader>Hu', function()
     --   harpoon:list():select(1)
