@@ -132,7 +132,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
--- Open custom terminal buffer
+-- Customize nvim terminal buffer
 vim.api.nvim_create_autocmd('TermOpen', {
   group = vim.api.nvim_create_augroup('custom-term-open', { clear = true }),
   callback = function()
@@ -143,22 +143,18 @@ vim.api.nvim_create_autocmd('TermOpen', {
 
 -- Custom nvim terminal commands
 local job_id = 0
-
---    Open small terminal
-vim.keymap.set('n', '<space>hst', function()
+--    Open small terminal in horizontal split
+vim.keymap.set('n', '<leader>hst', function()
   vim.cmd.vnew()
   vim.cmd.term()
   vim.cmd.wincmd 'J'
   vim.api.nvim_win_set_height(0, 15)
-
   job_id = vim.bo.channel
 end)
-
 --    Open terminal in vertical split
-vim.keymap.set('n', '<space>vst', function()
+vim.keymap.set('n', '<leader>vst', function()
   vim.cmd.vnew()
   vim.cmd.term()
-
   job_id = vim.bo.channel
 end)
 
