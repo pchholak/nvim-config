@@ -157,6 +157,20 @@ vim.keymap.set('n', '<leader>vst', function()
   vim.cmd.term()
   job_id = vim.bo.channel
 end)
+--    Run cmd in open terminal (example)
+vim.keymap.set('n', '<leader>tl', function()
+  vim.fn.chansend(job_id, 'ls -a\n')
+end, { desc = '[L]ist Command in Terminal' })
+--    Run cmd in open terminal
+local function save_and_run_current_python_file()
+  -- Save current file
+  vim.cmd 'write'
+  -- Get path of current file
+  local file = vim.fn.shellescape(vim.fn.expand '%:p')
+  -- Run file using python
+  vim.fn.chansend(job_id, 'python ' .. file .. '\n')
+end
+vim.keymap.set('n', '<leader>tr', save_and_run_current_python_file, { desc = '[R]un Current File Using Python in Terminal' })
 
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
