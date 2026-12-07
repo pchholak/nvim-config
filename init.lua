@@ -132,7 +132,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
--- Open custom terminal buffer
+-- Customize nvim terminal buffer
 vim.api.nvim_create_autocmd('TermOpen', {
   group = vim.api.nvim_create_augroup('custom-term-open', { clear = true }),
   callback = function()
@@ -143,24 +143,34 @@ vim.api.nvim_create_autocmd('TermOpen', {
 
 -- Custom nvim terminal commands
 local job_id = 0
-
---    Open small terminal
-vim.keymap.set('n', '<space>hst', function()
+--    Open small terminal in horizontal split
+vim.keymap.set('n', '<leader>hst', function()
   vim.cmd.vnew()
   vim.cmd.term()
   vim.cmd.wincmd 'J'
   vim.api.nvim_win_set_height(0, 15)
-
   job_id = vim.bo.channel
 end)
-
 --    Open terminal in vertical split
-vim.keymap.set('n', '<space>vst', function()
+vim.keymap.set('n', '<leader>vst', function()
   vim.cmd.vnew()
   vim.cmd.term()
-
   job_id = vim.bo.channel
 end)
+--    Run cmd in open terminal (example)
+vim.keymap.set('n', '<leader>tl', function()
+  vim.fn.chansend(job_id, 'ls -a\n')
+end, { desc = '[L]ist Command in Terminal' })
+--    Run cmd in open terminal
+local function save_and_run_current_python_file()
+  -- Save current file
+  vim.cmd 'write'
+  -- Get path of current file
+  local file = vim.fn.shellescape(vim.fn.expand '%:p')
+  -- Run file using python
+  vim.fn.chansend(job_id, 'python ' .. file .. '\n')
+end
+vim.keymap.set('n', '<leader>tr', save_and_run_current_python_file, { desc = '[R]un Current File Using Python in Terminal' })
 
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
